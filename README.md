@@ -117,13 +117,37 @@ Open the frontend using **Live Server** in VS Code.
 Screenshots can be added here in the future to demonstrate:
 
 - Login Page
+
+![Login](screenshots/screenshots/login.png)
+
 - Dashboard
+
+![Dashboard](screenshots/screenshots/dashboard.png)
+
 - Booking Page
+
+![Booking](screenshots/screenshots/booking.png)
+
 - Payment Page
+
+![Payment](screenshots/screenshots/Payment.png)
+![Payment](<screenshots/screenshots/pnr generatio.png>)
+
 - Ticket Confirmation
+
+![Ticket Confirmation](<screenshots/screenshots/Ticket confirmation.png>)
+
 - My Bookings
+
+![My Bookings](screenshots/screenshots/mybooking.png)
+
 - PNR Status
+
+![PNR Status](screenshots/screenshots/pnr.png)
+
 - UML Diagrams
+
+![UML](screenshots/screenshots/UML.png)
 
 ---
 
