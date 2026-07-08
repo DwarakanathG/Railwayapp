@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>PNR Status</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f6f9;
+}
+
+.header{
+    background:#0a3d62;
+    color:white;
+    padding:20px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.container{
+    width:700px;
+    margin:50px auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:18px;
+    margin-top:20px;
+}
+
+button{
+    width:100%;
+    padding:18px;
+    margin-top:20px;
+    background:#0a3d62;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:35px;
+    font-size:20px;
+    line-height:1.8;
+}
+
+.valid{
+    color:green;
+    font-weight:bold;
+}
+
+.invalid{
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+🚆 PNR Status Check
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>
+Check PNR Status
+</h2>
+
+<input
+id="pnr"
+placeholder="Enter 10 Digit PNR Number">
+
+<button onclick="checkPNR()">
+
+Check Status
+
+</button>
+
+<div
+class="result"
+id="result">
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function checkPNR(){
+
+    let pnr =
+
+    document.getElementById("pnr").value;
+
+    let tickets =
+
+    JSON.parse(
+        localStorage.getItem("tickets")
+    ) || [];
+
+    let found =
+
+    tickets.find(t => t.pnr == pnr);
+
+    if(found){
+
+        let passengerList = "";
+
+        found.passengers.forEach(p => {
+
+            passengerList += `
+
+            ${p.name}
+            (${p.age},
+            ${p.gender})<br>
+
+            `;
+        });
+
+        document.getElementById("result")
+        .innerHTML = `
+
+        <div class="valid">
+
+        ✅ PNR VERIFIED
+
+        </div>
+
+        <br>
+
+        <b>PNR:</b>
+        ${found.pnr}
+
+        <br><br>
+
+        <b>Train:</b>
+        ${found.trainName}
+
+        <br><br>
+
+        <b>Route:</b>
+        ${found.from}
+        →
+        ${found.to}
+
+        <br><br>
+
+        <b>Passengers:</b><br>
+        ${passengerList}
+
+        <br>
+
+        <b>Class:</b>
+        ${found.classType}
+
+        <br><br>
+
+        <b>Fare:</b>
+        ₹${found.total}
+
+        <br><br>
+
+        <b>Mobile:</b>
+        ${found.mobile}
+
+        <br><br>
+
+        <b>Email:</b>
+        ${found.email}
+
+        <br><br>
+
+        <b>Status:</b>
+        ${found.status}
+
+        `;
+    }
+
+    else{
+
+        document.getElementById("result")
+        .innerHTML = `
+
+        <div class="invalid">
+
+        ❌ Invalid PNR Number
+
+        </div>
+
+        `;
+    }
+}
+
+</script>
+
+</body>
+
+</html>

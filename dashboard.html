@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>IRCTC Dashboard</title>
+
+<style>
+
+/* BODY */
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f6f9;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:#0a3d62;
+    color:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 30px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.menu a{
+
+    color:white;
+    text-decoration:none;
+
+    margin-left:25px;
+
+    font-size:18px;
+}
+
+.menu a:hover{
+    color:#f4b400;
+}
+
+/* HEADER */
+
+.header{
+
+    background:#0a3d62;
+    color:white;
+
+    padding:25px;
+    font-size:26px;
+    font-weight:bold;
+
+    text-align:center;
+}
+
+/* STATS */
+
+.stats{
+
+    display:flex;
+    justify-content:space-around;
+
+    margin:25px;
+}
+
+.stat-card{
+
+    background:white;
+
+    width:20%;
+
+    padding:25px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.stat-number{
+
+    font-size:34px;
+    font-weight:bold;
+
+    color:#0a3d62;
+}
+
+.stat-title{
+
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* SEARCH BOX */
+
+.search-box{
+
+    background:white;
+
+    margin:25px;
+
+    padding:25px;
+
+    border-radius:14px;
+
+    display:flex;
+    gap:12px;
+    align-items:center;
+
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.search-box input,
+.search-box select{
+
+    padding:14px;
+
+    border:1px solid #ccc;
+
+    border-radius:10px;
+
+    width:20%;
+
+    font-size:16px;
+}
+
+.search-box button{
+
+    padding:14px 24px;
+
+    background:#0a3d62;
+    color:white;
+
+    border:none;
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+    font-weight:bold;
+}
+
+.search-box button:hover{
+    background:#07406a;
+}
+
+/* HEADING */
+
+.heading{
+
+    margin-left:25px;
+
+    font-size:32px;
+    font-weight:bold;
+
+    color:#222;
+}
+
+/* TRAIN CARD */
+
+.train-card{
+
+    background:white;
+
+    margin:25px;
+
+    padding:25px;
+
+    border-radius:16px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* LEFT */
+
+.train-left{
+    width:70%;
+}
+
+.train-title{
+
+    font-size:30px;
+    font-weight:bold;
+}
+
+.route{
+
+    margin-top:12px;
+
+    font-size:22px;
+
+    color:#333;
+}
+
+.time{
+
+    margin-top:12px;
+
+    font-size:18px;
+
+    color:#555;
+}
+
+/* TAGS */
+
+.tags{
+
+    margin-top:15px;
+}
+
+.tag{
+
+    display:inline-block;
+
+    background:#e8f0fe;
+
+    color:#0a3d62;
+
+    padding:8px 14px;
+
+    border-radius:20px;
+
+    margin-right:10px;
+
+    font-size:14px;
+    font-weight:bold;
+}
+
+/* RIGHT */
+
+.train-right{
+    text-align:right;
+}
+
+/* PRICE */
+
+.price-box{
+
+    font-size:28px;
+    font-weight:bold;
+
+    margin-bottom:18px;
+
+    color:#0a3d62;
+}
+
+/* BUTTON */
+
+.book-btn{
+
+    background:#0a3d62;
+    color:white;
+
+    border:none;
+
+    padding:15px 28px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:17px;
+    font-weight:bold;
+}
+
+.book-btn:hover{
+    background:#07406a;
+}
+
+/* NO RESULTS */
+
+.no-results{
+
+    background:white;
+
+    margin:25px;
+
+    padding:25px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    font-size:22px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+🚆 IRCTC Portal
+</div>
+
+<div class="menu">
+
+<a href="dashboard.html">
+Home
+</a>
+
+<a href="mybookings.html">
+My Bookings
+</a>
+
+<a href="pnr.html">
+PNR Status
+</a>
+
+<a href="cancelled.html">
+Cancelled
+</a>
+
+<a href="completed.html">
+Completed
+</a>
+
+<a href="index.html">
+Logout
+</a>
+
+<a href="uml.html">
+UML Diagrams
+</a>
+
+</div>
+
+</div>
+
+<!-- HEADER -->
+
+<div class="header">
+🇮🇳 Indian Railway Reservation System
+</div>
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="stat-card">
+
+<div class="stat-number">
+12
+</div>
+
+<div class="stat-title">
+Available Trains
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="stat-number">
+50+
+</div>
+
+<div class="stat-title">
+Stations
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="stat-number">
+600
+</div>
+
+<div class="stat-title">
+Seats Available
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="stat-number">
+24/7
+</div>
+
+<div class="stat-title">
+Booking Service
+</div>
+
+</div>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+<input
+id="from"
+placeholder="From Station">
+
+<input
+id="to"
+placeholder="To Station">
+
+<input type="date">
+
+<select>
+
+<option>
+All Classes
+</option>
+
+<option>
+SL
+</option>
+
+<option>
+3AC
+</option>
+
+<option>
+2AC
+</option>
+
+<option>
+1AC
+</option>
+
+</select>
+
+<button onclick="search()">
+
+Search Trains
+
+</button>
+
+</div>
+
+<!-- TITLE -->
+
+<div class="heading">
+Available Trains
+</div>
+
+<!-- RESULTS -->
+
+<div id="results"></div>
+
+<script>
+
+/* CALCULATE FARE */
+
+function getFare(distance){
+
+    return Math.floor(distance * 1.0);
+}
+
+/* SEARCH */
+
+function search(){
+
+    fetch("http://127.0.0.1:18080/trains")
+
+    .then(r => r.json())
+
+    .then(data => {
+
+        let results =
+        document.getElementById("results");
+
+        results.innerHTML = "";
+
+        let from =
+        document.getElementById("from")
+        .value
+        .trim()
+        .toLowerCase();
+
+        let to =
+        document.getElementById("to")
+        .value
+        .trim()
+        .toLowerCase();
+
+        let found = false;
+
+        data.forEach(t => {
+
+            if(
+
+                t.from.toLowerCase().includes(from)
+
+                &&
+
+                t.to.toLowerCase().includes(to)
+
+            ){
+
+                found = true;
+
+                let fare =
+                getFare(t.distance);
+
+                results.innerHTML += `
+
+                <div class="train-card">
+
+                    <!-- LEFT -->
+
+                    <div class="train-left">
+
+                        <div class="train-title">
+                            ${t.name}
+                        </div>
+
+                        <div class="route">
+                            ${t.from} → ${t.to}
+                        </div>
+
+                        <div class="time">
+
+                            Departure:
+                            ${t.time}
+
+                            |
+
+                            Seats:
+                            ${t.seats}
+
+                        </div>
+
+                        <div class="tags">
+
+                            <span class="tag">
+                                Sleeper
+                            </span>
+
+                            <span class="tag">
+                                3AC
+                            </span>
+
+                            <span class="tag">
+                                2AC
+                            </span>
+
+                            <span class="tag">
+                                1AC
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT -->
+
+                    <div class="train-right">
+
+                        <div class="price-box">
+
+                            3AC ₹${fare}
+
+                        </div>
+
+                        <button
+                        class="book-btn"
+
+                        onclick="book(
+
+                            ${t.id},
+
+                            '${t.name}',
+
+                            '${t.from}',
+
+                            '${t.to}',
+
+                            '${t.time}',
+
+                            ${t.distance}
+
+                        )">
+
+                        Book Now →
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                `;
+            }
+
+        });
+
+        /* NO TRAINS */
+
+        if(!found){
+
+            results.innerHTML = `
+
+            <div class="no-results">
+
+            ❌ No trains found
+
+            </div>
+
+            `;
+        }
+
+    })
+
+    .catch(err => {
+
+        console.log(err);
+
+        alert("Server not running");
+
+    });
+}
+
+/* BOOK */
+
+function book(
+
+    id,
+    name,
+    from,
+    to,
+    time,
+    distance
+
+){
+
+    localStorage.setItem(
+        "trainId",
+        id
+    );
+
+    localStorage.setItem(
+        "trainName",
+        name
+    );
+
+    localStorage.setItem(
+        "from",
+        from
+    );
+
+    localStorage.setItem(
+        "to",
+        to
+    );
+
+    localStorage.setItem(
+        "time",
+        time
+    );
+
+    localStorage.setItem(
+        "distance",
+        distance
+    );
+
+    window.location.href =
+    "booking.html";
+}
+
+/* AUTO LOAD */
+
+search();
+
+</script>
+
+</body>
+</html>

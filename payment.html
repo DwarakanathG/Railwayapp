@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Payment</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f6f9;
+}
+
+.container{
+    width:500px;
+    margin:50px auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.title{
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:30px;
+}
+
+.option{
+
+    border:1px solid #ccc;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    margin-bottom:20px;
+
+    cursor:pointer;
+}
+
+.pay-btn{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#f4b400;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.total{
+
+    font-size:28px;
+    font-weight:bold;
+
+    margin-bottom:25px;
+
+    color:#0a3d62;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="title">
+Payment Options
+</div>
+
+<div class="total">
+
+Total:
+₹<span id="amount"></span>
+
+</div>
+
+<div class="option">
+
+<input type="radio" name="pay">
+
+UPI Payment
+
+</div>
+
+<div class="option">
+
+<input type="radio" name="pay">
+
+Debit Card
+
+</div>
+
+<div class="option">
+
+<input type="radio" name="pay">
+
+Credit Card
+
+</div>
+
+<div class="option">
+
+<input type="radio" name="pay">
+
+Net Banking
+
+</div>
+
+<button
+class="pay-btn"
+onclick="payNow()">
+
+Pay Now
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("amount")
+.innerText =
+
+localStorage.getItem("totalFare");
+
+function payNow(){
+
+    let pnr =
+    localStorage.getItem("pnr");
+
+    alert(
+        "Payment Successful 🎉\n\nPNR: " + pnr
+    );
+
+    window.location.href =
+    "success.html";
+}
+
+</script>
+
+</body>
+</html>
